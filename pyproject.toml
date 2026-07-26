@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "new-wins"
+version = "0.1.0"
+description = "Re-contextualize MLB pitcher wins by awarding the win to the winning-team pitcher with the most innings pitched."
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.0.0"]
+
+[project.scripts]
+new-wins = "new_wins.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,7 @@
+services:
+  new-wins-web:
+    build:
+      context: .
+    ports:
+      - "8000:80"
+    restart: unless-stopped

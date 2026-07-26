@@ -1,0 +1,11 @@
+.git
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Raw/processed data and local databases are intentionally not baked into the
+# static web image. The generated viewer artifact under web/data/ is included.
+data/

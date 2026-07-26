@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Wins | MLB Pitcher Wins Reassigned by Outs Recorded</title>
+    <meta
+      name="description"
+      content="Explore MLB pitcher leaderboards where each win is reassigned to the winning-team pitcher who recorded the most outs."
+    />
+    <link rel="canonical" href="https://wins.baseballinterest.com/" />
+    <link rel="icon" type="image/webp" href="favicon.webp" />
+    <link rel="apple-touch-icon" href="favicon.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="New Wins" />
+    <meta property="og:url" content="https://wins.baseballinterest.com/" />
+    <meta property="og:title" content="New Wins" />
+    <meta
+      property="og:description"
+      content="MLB pitcher leaderboards with each win reassigned to the winning-team pitcher who recorded the most outs."
+    />
+    <meta property="og:image" content="https://wins.baseballinterest.com/favicon.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:alt" content="Baseball icon for New Wins" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="New Wins" />
+    <meta
+      name="twitter:description"
+      content="MLB pitcher leaderboards with each win reassigned to the winning-team pitcher who recorded the most outs."
+    />
+    <meta name="twitter:image" content="https://wins.baseballinterest.com/favicon.webp" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <h1>New Wins</h1>
+        <p class="method-blurb">
+          <span id="methodBlurb">Wins re-assigned to the winning-team pitcher with the most outs recorded, provided he recorded at least 5 innings; tied leaders go to whoever appeared earliest. Built from completed-season Retrosheet data.</span>
+        </p>
+      </div>
+      <div class="toolbar">
+        <label>
+          Rule
+          <select id="ruleFilter">
+            <option value="qualified">5 inning minimum</option>
+            <option value="mostOuts">Most outs</option>
+          </select>
+        </label>
+        <label>
+          View
+          <select id="scopeFilter">
+            <option value="career">Career leaders</option>
+            <option value="season">Season leaders</option>
+          </select>
+        </label>
+        <label>
+          Season
+          <select id="seasonFilter"></select>
+        </label>
+        <label>
+          Min G
+          <input id="minGamesFilter" type="number" min="0" step="1" value="25" />
+        </label>
+        <label>
+          Search
+          <input id="searchBox" type="search" placeholder="Pitcher name or ID" />
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-title">
+          <h2>Leaderboard</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="leaderboardTable">
+            <colgroup>
+              <col class="col-year" />
+              <col class="col-pitcher" />
+              <col class="col-official" />
+              <col class="col-new" />
+              <col class="col-delta" />
+              <col class="col-rate" />
+              <col class="col-rate" />
+              <col class="col-games" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th data-sort="season">Year</th>
+                <th data-sort="pitcher_name">Pitcher</th>
+                <th data-sort="official_wins" class="num">Official Wins</th>
+                <th data-sort="new_wins" class="num">New W</th>
+                <th data-sort="wins_delta" class="num" id="deltaHeader">+/-</th>
+                <th data-sort="official_win_rate" class="num">Official W/G</th>
+                <th data-sort="new_win_rate" class="num">New W/G</th>
+                <th data-sort="games_pitched" class="num">G</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Coverage</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="coverageTable">
+            <thead>
+              <tr>
+                <th class="num">Year</th>
+                <th class="num">Games</th>
+                <th class="num">Winner Lines</th>
+                <th class="num">Missing Official W</th>
+                <th class="num">Ties</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js?v=win-rate-1"></script>
+  </body>
+</html>
